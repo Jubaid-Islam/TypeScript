@@ -1,8 +1,6 @@
 // primitive : never, unknown, void
 // non primitive : array, object, function
 
-
-
 // objects
 
 const user: {
@@ -18,8 +16,6 @@ const user: {
   status: true,
 };
 // console.log(user);
-
-
 
 // function
 
@@ -42,7 +38,80 @@ const person = {
 
 person.addBalance(500);
 
+const arr: number[] = [2, 4, 6];
 
-const arr : number [] = [2, 4, 6]
+const squareArr = arr.map((x: number): number => x * x);
 
-const squareArr = arr.map ( (x: number): number => x * x )
+// spread operator
+
+const friends = ["alex", "jack", "harry"];
+const sclFriends = ["mark", "wood", "hooded"];
+
+friends.push(...sclFriends);
+
+// console.log(friends);
+
+const user1 = { name: "jack", score: "80" };
+const otherInfo = { hobby: "books", color: "white" };
+
+const userInfo = { ...user1, ...otherInfo };
+
+// console.log(userInfo);
+
+// rest operator
+
+const sentInvite = (...friends: string[]) => {
+  friends.forEach(
+    (friend: string) => `sent ${friend}`,
+    //  console.log(`sent ${friend}`)
+  );
+};
+
+sentInvite("jack", "harry", "aris", "troy");
+
+// destructuring
+
+const user2 = {
+  id: 1,
+  name: {
+    firstName: "Joe",
+    lastName: "Root",
+  },
+  color: "blue",
+};
+
+const { color } = user2;
+const {
+  name: { firstName: myName },
+} = user2;
+
+// console.log(myName)
+
+const group = ["jack", "harry", "aris", "troy"];
+
+const [, , c] = group;
+
+// console.log(c)
+
+// type alias - reusable data type
+// union - or '|'
+// intersection - and '&'
+
+type Employee = {
+  name: string;
+  id: number;
+};
+
+type Manager = {
+  designation: string;
+  teamSize: number;
+};
+
+type EmployeeManager = Employee & Manager;
+
+const Alex: EmployeeManager = {
+  name: "alex",
+  id : 11,
+  designation : 'frontend',
+  teamSize : 5
+};
