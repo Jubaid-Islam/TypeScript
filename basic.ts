@@ -111,7 +111,68 @@ type EmployeeManager = Employee & Manager;
 
 const Alex: EmployeeManager = {
   name: "alex",
-  id : 11,
-  designation : 'frontend',
-  teamSize : 5
+  id: 11,
+  designation: "frontend",
+  teamSize: 5,
 };
+
+// ternary operator
+
+const adult = (age: number) => {
+  const result = age > 18 ? "adult" : "not adult";
+  // console.log(result)
+};
+
+adult(19);
+
+// nullish coalescing - only null and undefine
+
+const userTheme = null;
+
+const selecteDTheme = userTheme ?? "light theme";
+
+// console.log(selecteDTheme);
+
+// optional chaining - ?.
+
+// nullable
+
+const getUser = (input: string | null) => {
+  if (input) {
+    // console.log("from db", input);
+  } else {
+    // console.log("from all user");
+  }
+};
+
+getUser(null);
+
+// unknown
+
+const discount = (input: unknown) => {
+  if (typeof input === "number") {
+    const discountPrice = input * 0.1;
+    // console.log(discountPrice);
+  } else if (typeof input === "string") {
+    const [discountPrice] = input.split(" ");
+    // console.log(Number(discountPrice) * 0.1);
+  } else {
+    // console.log("wrong input");
+  }
+};
+
+discount(0);
+discount("100 tk");
+discount(null);
+
+// void
+
+const throwErr = (msg: string): never => {
+  throw new Error(msg);
+};
+
+try {
+  throwErr("error..");
+} catch (error) {
+  console.log("caught error:", error);
+}

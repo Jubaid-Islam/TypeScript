@@ -1,0 +1,102 @@
+1. instance of 
+
+ if (animal instanceof Dog) {
+    animal.bark(); 
+  }
+
+-- mane aniaml perameter ta te je value ase shita ki Dog class er shate match kore?
+
+
+2. instance mane object type
+
+3. getter - Private data read korte use hoi
+
+4. setter - Property update korar controlled way
+
+set Balance(value: number) {
+  if (value > 0) {
+    this.balance = value;
+  }
+}
+
+
+5. polymorphism - Different object er same interface use kore 
+
+class Animal {
+  sound() {}
+}
+
+class Dog extends Animal {
+  sound() {
+    console.log("Woof");
+  }
+}
+
+class Cat extends Animal {
+  sound() {
+    console.log("Meow");
+  }
+}
+
+
+6. Abstraction - implementation hide kore and Rule define kore
+
+abstract class Bird {
+  abstract fly(): void
+}
+
+class Eagle extends Bird {
+  fly() {
+    console.log("Flying")
+  }
+}
+
+
+7. encapsulation - data hide and safe rakhte use hoi
+
+class Bank {
+  private balance = 1000
+
+  deposit(amount: number) {
+    this.balance = this.balance + amount
+  }
+
+  getBalance() {
+    return this.balance
+  }
+}
+
+
+
+
+8. interface - sob user object same structure follow korbe
+
+  id: number;
+  name: string;
+  email: string;
+
+
+9. constructior - object create hoar somoi initial value set kore
+
+10. reduce - sob data miliye akta result ber kore
+
+const total = cart.reduce(
+
+(sum, item) => sum + item.price,
+
+0
+
+);
+
+11. Nullish Coalescing = ?? 
+
+value jodi null/ undefined hoi tahole default value dite use hoi
+
+const user = {
+
+  name: "Alex",
+  bio: null
+
+}
+
+console.log(user.bio ?? "No Bio");
